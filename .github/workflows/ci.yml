@@ -1,0 +1,28 @@
+name: CI - Build e Testes Automatizados
+
+on:
+  push:
+    branches: [ main, feat/** ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Conceder permissão de execução ao Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: Executar Build, Testes Automatizados e Relatório JaCoCo
+        run: ./mvnw clean test
