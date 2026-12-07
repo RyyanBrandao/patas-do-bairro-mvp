@@ -80,9 +80,16 @@ public class ClinicaService {
             return lista;
         }
         String termo = busca.toLowerCase().trim();
+        String termoLimpo = termo.replaceAll("[^0-9a-z]", ""); // remove hífens, parênteses e espaços para busca flexível
+
         return lista.stream()
-                .filter(a -> a.getPet().getTutor().getTelefoneWhatsapp().toLowerCase().contains(termo)
-                        || a.getPet().getTutor().getNomeCompleto().toLowerCase().contains(termo))
+                .filter(a -> {
+                    String telBanco = a.getPet().getTutor().getTelefoneWhatsapp().toLowerCase();
+                    String telLimpo = telBanco.replaceAll("[^0-9a-z]", "");
+                    String nomeTutor = a.getPet().getTutor().getNomeCompleto().toLowerCase();
+                    
+                    return telBanco.contains(termo) || telLimpo.contains(termoLimpo) || nomeTutor.contains(termo);
+                })
                 .toList();
     }
 

@@ -70,7 +70,7 @@
                     <option value="">-- Nenhum insumo utilizado --</option>
                     <option th:each="ins : ${insumos}"
                             th:value="${ins.id}"
-                            th:text="${ins.nomeItem + ' (' + ins.loteValidade + ') - Saldo: ' + ins.quantidadeAtual + ' unid.'}">
+                            th:text="${ins.estoqueCritico ? '⚠️ [ESTOQUE CRÍTICO] ' + ins.nomeItem + ' (' + ins.loteValidade + ') - Saldo: ' + ins.quantidadeAtual + ' unid.' : ins.nomeItem + ' (' + ins.loteValidade + ') - Saldo: ' + ins.quantidadeAtual + ' unid.'}">
                     </option>
                 </select>
             </div>
